@@ -1,0 +1,24 @@
+# Autoscaling: l'HPA legge la CPU dei Pod da metrics-server e modifica replicas del Deployment.
+# Funziona solo perche' web.yaml dichiara resources.requests.cpu
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: web
+  namespace: cnf
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: web
+  minReplicas: 2
+  maxReplicas: 6
+  metrics:
+    - type: Resource
+      resource:
+        name: cpu
+        target:
+          type: Utilization
+          averageUtilization: 50
+  behavior:
+    scaleDown:
+      stabilizationWindowSeconds: 60   # default 300s

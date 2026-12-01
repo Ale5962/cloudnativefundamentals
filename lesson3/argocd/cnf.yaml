@@ -1,0 +1,22 @@
+# Come lesson2/argocd/application.yaml, ma sul path di lesson3.
+# Sostituire repoURL con il proprio fork (repo pubblico).
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: cnf
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/niccolovlnt/cloudnativefundamentals.git
+    targetRevision: main
+    path: lesson3/manifests
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: cnf
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true

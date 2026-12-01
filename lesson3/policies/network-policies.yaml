@@ -1,0 +1,50 @@
+# Per attivarle: git mv lesson3/policies/network-policies.yaml lesson3/manifests/  (poi commit e push)
+# serve un CNI che le supporti.
+#
+# 1) default deny: nessun Pod del namespace accetta traffico in ingresso, se non esplicitamente permesso
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: default-deny-ingress
+  namespace: cnf
+spec:
+  podSelector: {}          # vuoto = tutti i Pod del namespace
+  policyTypes: [Ingress]
+---
+# 2) mongo raggiungibile solo dai Pod web
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: mongo-from-web
+  namespace: cnf
+spec:
+  podSelector:
+    matchLabels:
+      app: mongo
+  policyTypes: [Ingress]
+  ingress:
+    - from:
+        - podSelector:
+            matchLabels:
+              app: web
+      ports:
+        - port: 27017
+---
+# 3) web raggiungibile solo dall'Ingress controller
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: web-from-ingress
+  namespace: cnf
+spec:
+  podSelector:
+    matchLabels:
+      app: web
+  policyTypes: [Ingress]
+  ingress:
+    - from:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: ingress-nginx
+      ports:
+        - port: 8000
