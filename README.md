@@ -6,7 +6,7 @@ Ciclo di 3 lezioni del K!nd4SUS Cybersecurity Team.
 |---|---|---|
 | [1 - Container](lesson1/) | 18/11 | container, immagini, Dockerfile, networking, storage, Compose |
 | [2 - Kubernetes e GitOps](lesson2/) | 25/11 | Pod, Deployment, Service, ConfigMap, Secret, volumi, Ingress, ArgoCD |
-| [3 - Scalare e proteggere](lesson3/) | 02/12 | GitOps, HPA, , PodSecurity, NetworkPolicy |
+| [3 - Scalare e proteggere](lesson3/) | 02/12 | GitOps, HPA, PodSecurity, NetworkPolicy |
 
 Requisiti: Docker, kind, kubectl.
 

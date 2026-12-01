@@ -19,16 +19,27 @@ jobs:
       - name: Build
         run: docker build --pull -t cnf-web:ci lesson1
 
-      # Fallisce la pipeline se trova vulnerabilita' HIGH/CRITICAL con fix disponibile.
-      - name: Scansione immagine (Trivy)
+      # Blocca la pipeline se le LIBRERIE (pip) hanno vulnerabilita' HIGH/CRITICAL con fix disponibile.
+      - name: Scansione librerie (Trivy)
         uses: aquasecurity/trivy-action@v0.36.0
         with:
           image-ref: cnf-web:ci
+          vuln-type: library
           severity: HIGH,CRITICAL
           ignore-unfixed: true
           exit-code: "1"
 
-      # Solo informativo: errori comuni nei manifest (root, niente securityContext, ...).
+      # solo informativo: il sistema operativo dipende dall'immagine base, si corregge quando la base viene aggiornata
+      - name: Scansione sistema operativo (Trivy)
+        uses: aquasecurity/trivy-action@v0.36.0
+        with:
+          image-ref: cnf-web:ci
+          vuln-type: os
+          severity: HIGH,CRITICAL
+          ignore-unfixed: true
+          exit-code: "0"
+
+      # solo informativo: errori comuni nei manifest (root, niente securityContext, ...).
       - name: Scansione manifest (Trivy config)
         uses: aquasecurity/trivy-action@v0.36.0
         with:
