@@ -8,7 +8,7 @@ metadata:
 spec:
   project: default
   source:
-    repoURL: https://github.com/niccolovlnt/cloudnativefundamentals.git
+    repoURL: https://github.com/Ale5962/cloudnativefundamentals.git
     targetRevision: main
     path: lesson3/manifests
   destination:
